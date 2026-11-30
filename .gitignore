@@ -1,0 +1,6 @@
+/sandbox
+*.o
+core
+core.*
+.vscode/
+.idea/
