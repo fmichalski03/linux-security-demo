@@ -1,4 +1,4 @@
-# Linux Security Demo — seccomp i namespaces
+# Linux Security Demo - seccomp i namespaces
 
 Projekt demonstracyjny na przedmiot „Systemy operacyjne i aplikacje dla systemów wbudowanych”.
 Temat 6: ograniczanie i rozszerzanie funkcjonalności OS.
@@ -59,10 +59,6 @@ Każdy profil jest uruchamiany w osobnym procesie, ponieważ aktywnego filtra ni
 ### Jak działa filtr?
 
 `seccomp_init(SCMP_ACT_ALLOW)` ustala domyślną decyzję ALLOW (denylist). `seccomp_rule_add()` dodaje regułę, `seccomp_load()` instaluje filtr w jądrze. Dla local-only `SCMP_A0(SCMP_CMP_NE, AF_UNIX, 0)` sprawdza pierwszy argument wywołania socket: czy domena jest różna od AF_UNIX. `PR_SET_NO_NEW_PRIVS` pozwala zainstalować filtr bez uprawnień administratora; nie usuwa posiadanych uprawnień. `seccomp_release()` zwalnia dane biblioteki, ale nie usuwa aktywnego filtra z jądra.
-
-### Ograniczenia
-
-To demonstrator, a nie pełny sandbox. Filtry blokują tylko wskazany syscall, a nie wszystkie drogi komunikacji sieciowej. Nie zamykają wcześniej otwartych deskryptorów, nie blokują np. `socketpair()` i nie analizują treści danych wskazywanych przez wskaźniki. UNIX sockets mogą komunikować się z innymi lokalnymi usługami, a te mogą mieć dostęp do sieci. Allowlist i inne mechanizmy (namespaces, capabilities, LSM) są potrzebne w bardziej rozbudowanych politykach. Test IPv4 sprawdza tworzenie gniazda, a nie połączenie z Internetem.
 
 ## Demo 2: UTS namespace
 
